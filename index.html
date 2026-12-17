@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전월세 전환율 계산기 | 보증금·월세 손익분기 계산 - 전월세계산</title>
+<meta name="description" content="보증금과 월세를 넣으면 전월세 전환율 기준 적정 월세와, 보증금을 올리거나 대출을 받을 때 실제로 유리한지 손익분기점을 계산합니다. 법정 전환율 상한도 함께 확인하세요.">
+<link rel="canonical" href="https://rent-converter.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="전월세계산">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전월세계산">
+<meta property="og:title" content="전월세 전환율 계산기 | 보증금·월세 손익분기">
+<meta property="og:description" content="보증금을 올리면 월세가 얼마 줄어드는지, 대출 이자까지 넣어 실제로 유리한지 계산합니다.">
+<meta property="og:url" content="https://rent-converter.vercel.app/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="전월세계산 · 전환율 계산기">
+<meta name="twitter:description" content="전월세 전환율과 보증금 손익분기를 한 번에 계산.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전월세계산 - 전월세 전환율·보증금 손익분기 계산기",
+  "url": "https://rent-converter.vercel.app/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "보증금과 월세, 전환율, 대출 금리를 입력해 적정 월세와 손익분기점을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">🏠</span><span class="brand__name">전월세계산</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="#calc">계산기</a>
+      <a href="#guide">사용법</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Rent converter</p>
+      <h1>보증금 올릴까,<br>월세 낼까?</h1>
+      <p class="lede">전월세 전환율로 적정 월세를 계산하고, 보증금을 올리거나 대출을 받을 때 실제로 얼마가 남는지 손익분기까지 확인하세요.</p>
+      <ul class="hero__tags">
+        <li>법정 전환율 상한 확인</li>
+        <li>대출 이자 반영</li>
+        <li>회원가입 없음</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-slot="top"></div>
+  </div>
+
+  <section id="calc" class="section wrap">
+    <div class="card card--pad">
+      <form id="rentForm" autocomplete="off">
+        <div class="field">
+          <span class="field__label">현재 조건</span>
+          <div class="grid-2">
+            <div>
+              <label for="depNow">보증금 (만원)</label>
+              <input class="input" type="number" id="depNow" inputmode="numeric" min="0" step="100" value="20000" required>
+            </div>
+            <div>
+              <label for="rentNow">월세 (만원)</label>
+              <input class="input" type="number" id="rentNow" inputmode="numeric" min="0" step="1" value="60" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="depNew">바꿀 보증금 (만원)</label>
+          <input class="input" type="number" id="depNew" inputmode="numeric" min="0" step="100" value="30000" required>
+          <p class="field__hint">보증금을 올리면 월세가 줄고, 낮추면 월세가 늘어납니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="grid-2">
+            <div>
+              <label for="rate">전환율 (%)</label>
+              <input class="input" type="number" id="rate" inputmode="decimal" min="0" max="20" step="0.1" value="5.5" required>
+            </div>
+            <div>
+              <label for="baseRate">기준금리 (%)</label>
+              <input class="input" type="number" id="baseRate" inputmode="decimal" min="0" max="10" step="0.05" value="3.5" required>
+            </div>
+          </div>
+          <p class="field__hint">법정 상한은 기준금리 + 2%p입니다. 현재 입력값 기준 <strong id="legalCap">5.5%</strong>입니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="loanRate">보증금 대출 금리 (%)</label>
+          <input class="input" type="number" id="loanRate" inputmode="decimal" min="0" max="20" step="0.1" value="4.5">
+          <p class="field__hint">대출을 받지 않으면 0을 넣으세요. 전세자금대출은 보통 연 3~5%대입니다.</p>
+        </div>
+
+        <button class="btn" type="submit">손익 계산하기</button>
+      </form>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result__head">
+        <h2 class="result__title" id="resTitle">조정 후 예상 월세</h2>
+        <span class="pill pill--brand" id="resPill">월세</span>
+      </div>
+      <div class="result__body" id="resBody"></div>
+      <div class="result__foot" id="resFoot"></div>
+    </div>
+
+    <div class="ad-slot" data-slot="result"></div>
+  </section>
+
+  <section id="guide" class="section wrap">
+    <div class="section__head">
+      <h2>사용법</h2>
+      <p>네 개의 숫자만 있으면 됩니다.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>지금 조건을 넣습니다</h3>
+        <p>현재 계약의 보증금과 월세를 만원 단위로 입력하세요. 2억 5천만원이면 25000입니다.</p>
+      </li>
+      <li>
+        <h3>바꿀 보증금을 넣습니다</h3>
+        <p>집주인과 상의 중인 보증금을 넣으면, 같은 전환율로 월세가 얼마가 되는지 계산합니다. 보증금을 낮추는 경우도 계산됩니다.</p>
+      </li>
+      <li>
+        <h3>대출 금리를 넣고 비교합니다</h3>
+        <p>보증금을 올리기 위해 대출을 받는다면 금리를 넣으세요. 월세 절감액에서 이자를 뺀 순이익과 손익분기 전환율을 보여 줍니다.</p>
+      </li>
+    </ol>
+
+    <div class="divider"></div>
+
+    <div class="prose mt-24">
+      <h2>전월세 전환율이란</h2>
+      <p>전월세 전환율은 보증금을 월세로 바꿀 때 적용하는 연 이율입니다. 예를 들어 전환율이 5.5%라면, 보증금 1억 원을 월세로 돌릴 때 연 550만 원, 월 약 45만 8천 원의 월세가 됩니다. 반대로 월세를 보증금으로 돌릴 때도 같은 비율을 씁니다.</p>
+      <p>계산식은 간단합니다. <strong>월세 = 보증금 × 전환율 ÷ 12</strong>. 보증금을 1억 원 올리면 월세는 &lsquo;1억 × 전환율 ÷ 12&rsquo;만큼 줄어듭니다. 전환율 5.5%라면 월 45만 8천 원이 줄어드는 셈입니다.</p>
+
+      <h3>법정 상한은 기준금리 + 2%p</h3>
+      <p>주택임대차보호법 시행령은 전환율 상한을 한국은행 기준금리에 연 2%p를 더한 값으로 정하고 있습니다. 기준금리가 3.5%라면 상한은 5.5%입니다. 이 상한은 기존 계약을 갱신하거나 보증금을 조정할 때 적용되며, 신규 계약에도 기준이 됩니다. 계산기에서 입력한 전환율이 상한을 넘으면 경고가 표시됩니다.</p>
+      <p>다만 상한을 넘는 전환율로 계약해도 계약 자체가 무효가 되는 것은 아니고, 초과 부분에 대해 임차인이 이의를 제기할 수 있는 구조입니다. 계약 전에 상한을 확인해 두는 것이 안전합니다.</p>
+
+      <h2>보증금을 올리는 게 유리한지 판단하는 법</h2>
+      <p>보증금을 올릴 때는 &lsquo;월세가 얼마나 줄어드는가&rsquo;와 &lsquo;그 돈을 마련하는 비용이 얼마인가&rsquo;를 비교해야 합니다. 대출을 받는다면 비용은 이자입니다.</p>
+      <p>예를 들어 보증금을 1억 원 올려 월세가 45만 8천 원 줄고, 대출 금리가 4.5%라면 월 이자는 37만 5천 원입니다. 매달 8만 3천 원이 남으니 보증금을 올리는 쪽이 유리합니다. 반대로 대출 금리가 전환율보다 높으면(예: 6.5%) 이자가 54만 원이 되어 매달 8만 원 이상 손해입니다.</p>
+      <p>즉 <strong>손익분기점은 대출 금리와 전환율이 같아지는 지점</strong>입니다. 대출 금리가 전환율보다 낮으면 보증금을 올리고, 높으면 월세를 내는 편이 낫습니다. 여기에 대출 부대비용(인지세·보증료·근저당 설정비)과 보증금을 돌려받지 못할 위험까지 고려하면 실제 손익분기는 조금 더 높아집니다.</p>
+
+      <h2>계약 전에 확인할 것</h2>
+      <ul>
+        <li><strong>등기부등본</strong>으로 근저당과 가압류를 확인하고, 보증금과 채무 총액이 집값의 70%를 넘지 않는지 봅니다.</li>
+        <li>이사 당일 <strong>전입신고와 확정일자</strong>를 받아야 보증금을 우선 변제받을 수 있습니다.</li>
+        <li>보증금이 큰 경우 <strong>전세보증금 반환보증</strong> 가입 가능 여부를 확인하세요.</li>
+        <li>월세를 보증금으로 돌릴 때는 집주인이 동의해야 하며, 갱신 시점에는 <strong>5% 상한</strong>이 별도로 적용됩니다.</li>
+      </ul>
+      <p class="small">이 계산기는 일반적인 전환 공식을 정리한 참고 도구입니다. 실제 계약 조건, 금융기관 심사, 세금은 개인 상황에 따라 달라지므로 계약 전 전문가 확인을 권합니다.</p>
+    </div>
+
+    <div class="ad-slot" data-slot="guide"></div>
+  </section>
+
+  <section id="faq" class="section wrap">
+    <div class="section__head">
+      <h2>자주 묻는 질문</h2>
+      <p>전월세 전환에 대해 가장 많이 받는 질문</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>전환율 5.5%는 어디서 나온 숫자인가요?</summary>
+        <div class="faq__a"><p>한국은행 기준금리 3.5%에 법정 가산금리 2%p를 더한 값입니다. 기준금리가 바뀌면 상한도 함께 바뀌므로, 계약 시점의 기준금리를 확인해 계산기 &lsquo;기준금리&rsquo; 칸에 넣어 주세요.</p></div>
+      </details>
+      <details>
+        <summary>보증금을 올리면 월세를 꼭 줄여야 하나요?</summary>
+        <div class="faq__a"><p>보증금과 월세는 임대료 총액을 유지하는 선에서 조정하는 것이 일반적입니다. 같은 전환율로 계산했을 때보다 월세가 많이 남아 있다면, 집주인과 조정을 요구할 수 있습니다. 다만 신규 계약은 시세에 따라 달라질 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>대출 이자는 어떻게 계산하나요?</summary>
+        <div class="faq__a"><p>이 계산기는 원금 × 금리 ÷ 12로 단순 계산합니다. 실제 전세자금대출은 원금 균등분할이나 만기일시상환 방식이 있어 매달 갚는 금액이 다를 수 있고, 보증료·인지세가 별도로 붙습니다.</p></div>
+      </details>
+      <details>
+        <summary>월세를 보증금으로 바꾸는 것도 계산되나요?</summary>
+        <div class="faq__a"><p>됩니다. &lsquo;바꿀 보증금&rsquo;에 현재보다 낮은 금액을 넣으면 월세가 얼마나 늘어나는지 계산됩니다. 이 경우 목돈이 줄어드는 대신 매달 나가는 돈이 늘어납니다.</p></div>
+      </details>
+      <details>
+        <summary>법정 상한을 넘는 전환율을 제시받았어요.</summary>
+        <div class="faq__a"><p>초과분에 대해 이의를 제기할 수 있으니 계약 전에 조정을 요청하세요. 이미 계약했다면 주택임대차 분쟁조정위원회나 법률구조공단 상담을 받을 수 있습니다. 계산 결과는 참고용이므로 계약서 작성 전 전문가 확인을 권합니다.</p></div>
+      </details>
+    </div>
+
+    <div class="related">
+      <div class="section__head">
+        <h2>다른 생활 계산기</h2>
+        <p>같이 쓰면 좋은 무료 계산기 6종</p>
+      </div>
+      <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>시술사이클</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥칼로리</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>영양제타임</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인시계</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>여행면세</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><span class="brand__mark" aria-hidden="true">🏠</span>전월세계산</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>전월세계산의 결과는 일반적인 전환 공식을 정리한 <strong>참고용 정보</strong>이며, 법률·세무·금융 자문이 아닙니다. 계약 전 등기부등본 확인과 전문가 상담을 권합니다.</p>
+      <p>© 2026 전월세계산. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/ad-config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
