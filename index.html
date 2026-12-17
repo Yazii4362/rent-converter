@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>전월세 전환율 계산기 | 보증금·월세 손익분기 계산 - 전월세계산</title>
+<title>전월세 전환율 계산기 | 보증금·월세 손익분기 계산 - 집콕계산</title>
 <meta name="description" content="보증금과 월세를 넣으면 전월세 전환율 기준 적정 월세와, 보증금을 올리거나 대출을 받을 때 실제로 유리한지 손익분기점을 계산합니다. 법정 전환율 상한도 함께 확인하세요.">
 <link rel="canonical" href="https://rent-converter.vercel.app/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="전월세계산">
+<meta name="author" content="집콕계산">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="전월세계산">
+<meta property="og:site_name" content="집콕계산">
 <meta property="og:title" content="전월세 전환율 계산기 | 보증금·월세 손익분기">
 <meta property="og:description" content="보증금을 올리면 월세가 얼마 줄어드는지, 대출 이자까지 넣어 실제로 유리한지 계산합니다.">
 <meta property="og:url" content="https://rent-converter.vercel.app/">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="전월세계산 · 전환율 계산기">
+<meta property="og:image" content="https://rent-converter.vercel.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="집콕계산 - 전월세 전환율 계산기 대표 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="집콕계산 · 전환율 계산기">
 <meta name="twitter:description" content="전월세 전환율과 보증금 손익분기를 한 번에 계산.">
+<meta name="twitter:image" content="https://rent-converter.vercel.app/img/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -28,7 +33,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "전월세계산 - 전월세 전환율·보증금 손익분기 계산기",
+  "name": "집콕계산 - 전월세 전환율·보증금 손익분기 계산기",
   "url": "https://rent-converter.vercel.app/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
@@ -37,12 +42,60 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전환율 5.5%는 어디서 나온 숫자인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국은행 기준금리 3.5%에 법정 가산금리 2%p를 더한 값입니다. 기준금리가 바뀌면 상한도 함께 바뀌므로, 계약 시점의 기준금리를 확인해 계산기 ‘기준금리’ 칸에 넣어 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금을 올리면 월세를 꼭 줄여야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보증금과 월세는 임대료 총액을 유지하는 선에서 조정하는 것이 일반적입니다. 같은 전환율로 계산했을 때보다 월세가 많이 남아 있다면, 집주인과 조정을 요구할 수 있습니다. 다만 신규 계약은 시세에 따라 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대출 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 원금 × 금리 ÷ 12로 단순 계산합니다. 실제 전세자금대출은 원금 균등분할이나 만기일시상환 방식이 있어 매달 갚는 금액이 다를 수 있고, 보증료·인지세가 별도로 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세를 보증금으로 바꾸는 것도 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. ‘바꿀 보증금’에 현재보다 낮은 금액을 넣으면 월세가 얼마나 늘어나는지 계산됩니다. 이 경우 목돈이 줄어드는 대신 매달 나가는 돈이 늘어납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "법정 상한을 넘는 전환율을 제시받았어요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "초과분에 대해 이의를 제기할 수 있으니 계약 전에 조정을 요청하세요. 이미 계약했다면 주택임대차 분쟁조정위원회나 법률구조공단 상담을 받을 수 있습니다. 계산 결과는 참고용이므로 계약서 작성 전 전문가 확인을 권합니다."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">🏠</span><span class="brand__name">전월세계산</span></a>
+    <a class="brand" href="/"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true"><span class="brand__name">집콕계산</span></a>
     <nav class="hdr__nav" aria-label="주요 메뉴">
       <a href="#calc">계산기</a>
       <a href="#guide">사용법</a>
@@ -53,15 +106,20 @@
 
 <main>
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Rent converter</p>
-      <h1>보증금 올릴까,<br>월세 낼까?</h1>
-      <p class="lede">전월세 전환율로 적정 월세를 계산하고, 보증금을 올리거나 대출을 받을 때 실제로 얼마가 남는지 손익분기까지 확인하세요.</p>
-      <ul class="hero__tags">
-        <li>법정 전환율 상한 확인</li>
-        <li>대출 이자 반영</li>
-        <li>회원가입 없음</li>
-      </ul>
+    <div class="wrap hero__in">
+      <div class="hero__txt">
+        <p class="eyebrow">집콕계산 · Jipkok</p>
+        <h1>보증금 올릴까,<br>월세 낼까?</h1>
+        <p class="lede">전월세 전환율로 적정 월세를 계산하고, 보증금을 올리거나 대출을 받을 때 실제로 얼마가 남는지 손익분기까지 확인하세요. 결과는 초록색 <strong>오늘의 처방전</strong>으로 정리됩니다.</p>
+        <ul class="hero__tags">
+          <li>법정 전환율 상한 확인</li>
+          <li>대출 이자 반영</li>
+          <li>회원가입 없음</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <img src="/img/hero.webp" width="800" height="800" alt="웃는 표정의 하늘색 집과 동전 더미를 그린 3D 클레이 일러스트" fetchpriority="high" decoding="async">
+      </div>
     </div>
   </section>
 
@@ -116,13 +174,28 @@
       </form>
     </div>
 
-    <div class="result" id="result" aria-live="polite">
-      <div class="result__head">
-        <h2 class="result__title" id="resTitle">조정 후 예상 월세</h2>
-        <span class="pill pill--brand" id="resPill">월세</span>
+    <div class="rx" id="result" aria-live="polite">
+      <div class="rx__paper">
+        <div class="rx__in">
+          <div class="rx__top">
+            <span class="rx__seal"><span class="rx__cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>오늘의 처방전</span>
+            <span class="pill pill--rx" id="resPill">월세</span>
+          </div>
+          <p class="rx__meta"><span>집콕계산 상담실</span><span id="resMeta">전월세 전환</span></p>
+          <h2 class="rx__title" id="resTitle">조정 후 예상 월세</h2>
+          <div class="rx__body" id="resBody"></div>
+        </div>
+        <div class="rx__cut"><span><i>✂</i>절취선</span></div>
+        <div class="rx__do">
+          <h3>이렇게 하세요</h3>
+          <ul id="resDo"></ul>
+          <p class="rx__note" id="resNote"></p>
+        </div>
+        <div class="rx__foot">
+          <div class="rx__fine" id="resFoot"></div>
+          <div class="rx__stamp" aria-hidden="true"><span><b>집콕계산</b>처방</span></div>
+        </div>
       </div>
-      <div class="result__body" id="resBody"></div>
-      <div class="result__foot" id="resFoot"></div>
     </div>
 
     <div class="ad-slot" data-slot="result"></div>
@@ -133,17 +206,23 @@
       <h2>사용법</h2>
       <p>네 개의 숫자만 있으면 됩니다.</p>
     </div>
-    <ol class="steps">
+    <ol class="steps3">
       <li>
-        <h3>지금 조건을 넣습니다</h3>
-        <p>현재 계약의 보증금과 월세를 만원 단위로 입력하세요. 2억 5천만원이면 25000입니다.</p>
+        <div class="steps3__art"><img src="/img/step1.webp" width="480" height="480" alt="하늘색 계산기와 집 열쇠를 그린 3D 클레이 일러스트" loading="lazy" decoding="async"></div>
+        <span class="steps3__k">1단계 · 입력</span>
+        <h3>지금 조건과 바꿀 보증금을 넣습니다</h3>
+        <p>현재 계약의 보증금과 월세를 만원 단위로 입력하세요. 2억 5천만원이면 25000입니다. 집주인과 상의 중인 보증금도 함께 넣으면 됩니다.</p>
       </li>
       <li>
-        <h3>바꿀 보증금을 넣습니다</h3>
-        <p>집주인과 상의 중인 보증금을 넣으면, 같은 전환율로 월세가 얼마가 되는지 계산합니다. 보증금을 낮추는 경우도 계산됩니다.</p>
+        <div class="steps3__art"><img src="/img/step2.webp" width="480" height="480" alt="초록 체크와 금색 동전 더미가 놓인 파란 카드를 그린 3D 클레이 일러스트" loading="lazy" decoding="async"></div>
+        <span class="steps3__k">2단계 · 결과 확인</span>
+        <h3>조정 후 월세를 확인합니다</h3>
+        <p>같은 전환율로 월세가 얼마가 되는지 계산합니다. 보증금을 낮추는 경우도 계산되니 두 조건을 번갈아 넣어 비교해 보세요.</p>
       </li>
       <li>
-        <h3>대출 금리를 넣고 비교합니다</h3>
+        <div class="steps3__art"><img src="/img/step3.webp" width="480" height="480" alt="빨간 인장이 찍힌 계약서와 집 열쇠를 그린 3D 클레이 일러스트" loading="lazy" decoding="async"></div>
+        <span class="steps3__k">3단계 · 실천</span>
+        <h3>대출 금리를 넣고 계약을 확인합니다</h3>
         <p>보증금을 올리기 위해 대출을 받는다면 금리를 넣으세요. 월세 절감액에서 이자를 뺀 순이익과 손익분기 전환율을 보여 줍니다.</p>
       </li>
     </ol>
@@ -156,7 +235,7 @@
       <p>계산식은 간단합니다. <strong>월세 = 보증금 × 전환율 ÷ 12</strong>. 보증금을 1억 원 올리면 월세는 &lsquo;1억 × 전환율 ÷ 12&rsquo;만큼 줄어듭니다. 전환율 5.5%라면 월 45만 8천 원이 줄어드는 셈입니다.</p>
 
       <h3>법정 상한은 기준금리 + 2%p</h3>
-      <p>주택임대차보호법 시행령은 전환율 상한을 한국은행 기준금리에 연 2%p를 더한 값으로 정하고 있습니다. 기준금리가 3.5%라면 상한은 5.5%입니다. 이 상한은 기존 계약을 갱신하거나 보증금을 조정할 때 적용되며, 신규 계약에도 기준이 됩니다. 계산기에서 입력한 전환율이 상한을 넘으면 경고가 표시됩니다.</p>
+      <p>주택임대차보호법 시행령은 전환율 상한을 <u>한국은행 기준금리에 연 2%p를 더한 값</u>으로 정하고 있습니다. 기준금리가 3.5%라면 상한은 5.5%입니다. 이 상한은 기존 계약을 갱신하거나 보증금을 조정할 때 적용되며, 신규 계약에도 기준이 됩니다. 계산기에서 입력한 전환율이 상한을 넘으면 경고가 표시됩니다.</p>
       <p>다만 상한을 넘는 전환율로 계약해도 계약 자체가 무효가 되는 것은 아니고, 초과 부분에 대해 임차인이 이의를 제기할 수 있는 구조입니다. 계약 전에 상한을 확인해 두는 것이 안전합니다.</p>
 
       <h2>보증금을 올리는 게 유리한지 판단하는 법</h2>
@@ -166,10 +245,10 @@
 
       <h2>계약 전에 확인할 것</h2>
       <ul>
-        <li><strong>등기부등본</strong>으로 근저당과 가압류를 확인하고, 보증금과 채무 총액이 집값의 70%를 넘지 않는지 봅니다.</li>
+        <li><strong>등기부등본</strong>으로 근저당과 가압류를 확인하고, 보증금과 채무 총액이 집값의 <u>70%</u>를 넘지 않는지 봅니다.</li>
         <li>이사 당일 <strong>전입신고와 확정일자</strong>를 받아야 보증금을 우선 변제받을 수 있습니다.</li>
         <li>보증금이 큰 경우 <strong>전세보증금 반환보증</strong> 가입 가능 여부를 확인하세요.</li>
-        <li>월세를 보증금으로 돌릴 때는 집주인이 동의해야 하며, 갱신 시점에는 <strong>5% 상한</strong>이 별도로 적용됩니다.</li>
+        <li>월세를 보증금으로 돌릴 때는 집주인이 동의해야 하며, 갱신 시점에는 <strong><u>5% 상한</u></strong>이 별도로 적용됩니다.</li>
       </ul>
       <p class="small">이 계산기는 일반적인 전환 공식을 정리한 참고 도구입니다. 실제 계약 조건, 금융기관 심사, 세금은 개인 상황에 따라 달라지므로 계약 전 전문가 확인을 권합니다.</p>
     </div>
@@ -185,7 +264,7 @@
     <div class="faq">
       <details open>
         <summary>전환율 5.5%는 어디서 나온 숫자인가요?</summary>
-        <div class="faq__a"><p>한국은행 기준금리 3.5%에 법정 가산금리 2%p를 더한 값입니다. 기준금리가 바뀌면 상한도 함께 바뀌므로, 계약 시점의 기준금리를 확인해 계산기 &lsquo;기준금리&rsquo; 칸에 넣어 주세요.</p></div>
+        <div class="faq__a"><p>한국은행 기준금리 3.5%에 법정 가산금리 <u>2%p</u>를 더한 값입니다. 기준금리가 바뀌면 상한도 함께 바뀌므로, 계약 시점의 기준금리를 확인해 계산기 &lsquo;기준금리&rsquo; 칸에 넣어 주세요.</p></div>
       </details>
       <details>
         <summary>보증금을 올리면 월세를 꼭 줄여야 하나요?</summary>
@@ -211,11 +290,11 @@
         <p>같이 쓰면 좋은 무료 계산기 6종</p>
       </div>
       <div class="related__grid">
-        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>시술사이클</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
-        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥칼로리</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
-        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>영양제타임</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
-        <a class="related__item" href="https://caffeine-clock-kr.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인시계</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
-        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>여행면세</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>스킨콕</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥밥상</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>알약톡</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock-kr.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인똑딱</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>캐리어쏙</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -224,7 +303,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot__top">
-      <span class="foot__brand"><span class="brand__mark" aria-hidden="true">🏠</span>전월세계산</span>
+      <span class="foot__brand"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true">집콕계산</span>
       <nav class="foot__links" aria-label="사이트 정보">
         <a href="/">홈</a>
         <a href="/about.html">사이트 소개</a>
@@ -234,8 +313,8 @@
       </nav>
     </div>
     <div class="foot__note">
-      <p>전월세계산의 결과는 일반적인 전환 공식을 정리한 <strong>참고용 정보</strong>이며, 법률·세무·금융 자문이 아닙니다. 계약 전 등기부등본 확인과 전문가 상담을 권합니다.</p>
-      <p>© 2026 전월세계산. 문의: image4362@gmail.com</p>
+      <p>집콕계산의 결과는 일반적인 전환 공식을 정리한 <strong>참고용 정보</strong>이며, 법률·세무·금융 자문이 아닙니다. 계약 전 등기부등본 확인과 전문가 상담을 권합니다.</p>
+      <p>© 2026 집콕계산. 문의: image4362@gmail.com</p>
     </div>
   </div>
 </footer>

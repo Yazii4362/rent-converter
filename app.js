@@ -8,6 +8,10 @@
   function man(v) { return Math.round(v * 10) / 10; }
   function won(v) { return Math.round(v).toLocaleString("ko-KR"); }
   function fmtMan(v) { return man(v).toLocaleString("ko-KR"); }
+  function todayLabel() {
+    var d = new Date();
+    return d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate() + ".";
+  }
 
   function render() {
     var depNow = n($("#depNow").value);
@@ -32,10 +36,10 @@
 
     var pill = $("#resPill");
     if (rate > legal + 0.001) {
-      pill.className = "pill pill--warn";
+      pill.className = "pill pill--rx-warn";
       pill.textContent = "법정 상한 초과";
     } else {
-      pill.className = "pill pill--brand";
+      pill.className = "pill pill--rx";
       pill.textContent = diff >= 0 ? "보증금 ↑" : "보증금 ↓";
     }
 
@@ -58,25 +62,46 @@
     }
 
     $("#resTitle").textContent = "조정 후 예상 월세";
+    $("#resMeta").textContent = "발행 " + todayLabel() + " · 보증금 " + fmtMan(depNew) + "만원";
     $("#resBody").innerHTML =
       '<div class="result__big">' + fmtMan(rentNew) + "<small>만원 / 월</small></div>" +
       '<p class="result__sub">보증금 ' + fmtMan(depNew) + "만원 기준 · 전환율 " + rate + "%</p>" +
       '<ul class="kv">' +
         '<li><span class="k">현재 조건</span><span class="v">보증금 ' + fmtMan(depNow) + " / 월세 " + fmtMan(rentNow) + "</span></li>" +
         '<li><span class="k">보증금 증감</span><span class="v">' + (diff >= 0 ? "+" : "") + fmtMan(diff) + " 만원</span></li>" +
-        '<li><span class="k">월세 ' + (diff >= 0 ? "감소" : "증가") + "</span><span class=\"v\">" + fmtMan(Math.abs(monthlyShift)) + " 만원</span></li>" +
+        '<li><span class="k">월세 ' + (diff >= 0 ? "감소" : "증가") + '</span><span class="v">' + fmtMan(Math.abs(monthlyShift)) + " 만원</span></li>" +
         '<li><span class="k">보증금 1억당 월세</span><span class="v">' + fmtMan(depositPerBillion) + " 만원</span></li>" +
         (diff > 0 && loanRate > 0 ? '<li><span class="k">대출 이자 (월)</span><span class="v">' + fmtMan(interest) + " 만원</span></li>" : "") +
         (diff > 0 && loanRate > 0 ? '<li><span class="k">순이익 (월)</span><span class="v" style="color:' + (net >= 0 ? "var(--ok)" : "var(--danger)") + '">' + (net >= 0 ? "+" : "") + fmtMan(net) + " 만원</span></li>" : "") +
         (diff > 0 && loanRate > 0 ? '<li><span class="k">순이익 (연)</span><span class="v">' + (net >= 0 ? "+" : "") + fmtMan(net * 12) + " 만원</span></li>" : "") +
         '<li><span class="k">법정 전환율 상한</span><span class="v">' + legal + " %</span></li>" +
-      "</ul>" +
-      '<div class="' + verdictClass + '">' + verdict + "</div>";
+      "</ul>";
 
-    var breakEven = rate;
+    var doItems = [];
+    if (rate > legal + 0.001) {
+      doItems.push("<li>전환율 <b>" + rate + "%</b>는 법정 상한 <em>" + legal + "%</em>를 넘습니다 — 초과분은 조정을 요청하세요</li>");
+    } else {
+      doItems.push("<li>전환율 <b>" + rate + "%</b>가 법정 상한 <em>" + legal + "%</em> 이내인지 계약서로 확인하세요</li>");
+    }
+    if (diff > 0) {
+      doItems.push("<li>집주인에게 월세 <b>" + fmtMan(rentNew) + "만원</b>으로 조정을 요청하세요</li>");
+    } else if (diff < 0) {
+      doItems.push("<li>보증금을 낮추면 월세가 <b>" + fmtMan(Math.abs(monthlyShift)) + "만원</b> 늘어납니다</li>");
+    }
+    if (diff > 0 && loanRate > 0) {
+      doItems.push(net >= 0
+        ? "<li>대출 금리 <em>" + loanRate + "%</em>가 전환율보다 낮아 매달 <b>" + fmtMan(net) + "만원</b>이 남습니다</li>"
+        : "<li>대출 금리 <em>" + loanRate + "%</em>가 전환율보다 높아 매달 <b>" + fmtMan(Math.abs(net)) + "만원</b> 손해입니다</li>");
+    }
+    doItems.push("<li>이사 당일 <b>전입신고와 확정일자</b>를 꼭 챙기세요</li>");
+    $("#resDo").innerHTML = doItems.join("");
+
+    $("#resNote").innerHTML = "<b>판단</b> — " + verdict;
+
     $("#resFoot").innerHTML =
-      "손익분기 전환율 = 대출 금리 " + loanRate + "% (현재 전환율 " + breakEven + "%)<br>" +
+      "손익분기 전환율 = 대출 금리 " + loanRate + "% (현재 전환율 " + rate + "%)<br>" +
       "계산은 원금 × 금리 ÷ 12의 단순 방식입니다. 실제 대출은 상환 방식·보증료에 따라 달라지며, 이 결과는 참고용입니다.";
+
   }
 
   function init() {
