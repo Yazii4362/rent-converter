@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>법정 전월세 전환율 계산법과 상한 (기준금리+2%p) | 집콕계산</title>
+<meta name="description" content="전월세 전환율은 보증금을 월세로 바꿀 때 쓰는 연 이율이에요. 월세 = 보증금×전환율÷12 공식, 법정 상한(기준금리+2%p), 역산 계산 예시와 상한 초과 시 주의점을 정리했습니다.">
+<link rel="canonical" href="https://rent-converter.vercel.app/guides/legal-conversion-rate.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="집콕계산">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="집콕계산">
+<meta property="og:title" content="법정 전월세 전환율 계산법과 상한 (기준금리+2%p) | 집콕계산">
+<meta property="og:description" content="전월세 전환율은 보증금을 월세로 바꿀 때 쓰는 연 이율이에요. 월세 = 보증금×전환율÷12 공식, 법정 상한(기준금리+2%p), 역산 계산 예시와 상한 초과 시 주의점을 정리했습니다.">
+<meta property="og:url" content="https://rent-converter.vercel.app/guides/legal-conversion-rate.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="법정 전월세 전환율 계산법과 상한 (기준금리+2%p) | 집콕계산">
+<meta name="twitter:description" content="전월세 전환율은 보증금을 월세로 바꿀 때 쓰는 연 이율이에요. 월세 = 보증금×전환율÷12 공식, 법정 상한(기준금리+2%p), 역산 계산 예시와 상한 초과 시 주의점을 정리했습니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TR30RGWV0Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TR30RGWV0Z');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "집콕계산",
+      "item": "https://rent-converter.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://rent-converter.vercel.app/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "법정 전월세 전환율 계산법 — 얼마가 상한일까",
+      "item": "https://rent-converter.vercel.app/guides/legal-conversion-rate.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전월세 전환율 공식이 뭔가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월세 = 보증금 × 전환율 ÷ 12예요. 거꾸로 전환율(%) = 월세 × 12 ÷ 보증금 차액 × 100으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "법정 전월세 전환율 상한은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국은행 기준금리에 연 2%p를 더한 값이에요. 기준금리 3.5%면 5.5%가 상한입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전환율 상한을 넘는 계약은 무효인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계약 전체가 무효는 아니고, 상한을 초과하는 부분에 대해 임차인이 다툴 수 있어요. 분쟁에 대비해 계약서에 전환율을 명시하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금 1억을 월세로 바꾸면 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전환율 5.5% 기준으로 1억 × 5.5% ÷ 12 ≈ 월 45만 8,000원이에요. 전환율이 달라지면 같은 비율로 바뀝니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true"><span class="brand__name">집콕계산</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="/#calc">계산기</a>
+      <a href="/#guides">가이드</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap page">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">집콕계산 홈</a><span aria-hidden="true">›</span><a href="/#guides">가이드</a><span aria-hidden="true">›</span><span>법정 전월세 전환율 계산법</span></nav>
+  <h1>법정 전월세 전환율 계산법 — 얼마가 상한일까</h1>
+  <p class="page__meta">집콕계산 가이드 · 최종 업데이트 2026-12-25</p>
+  <div class="policy">
+    <p class="guide-lead">전월세 전환율은 보증금을 월세로 바꿀 때 적용하는 <strong>연 이율</strong>이에요. 법으로 정한 상한이 있고, 계약서에 적힌 전환율이 적정한지 직접 계산해 볼 수 있어요.</p>
+<h2>전환율 계산 공식은 이렇게</h2>
+<p>가장 기본은 <strong>월세 = 보증금 × 전환율 ÷ 12</strong>예요. 거꾸로 전환율을 구하려면 <strong>전환율(%) = 월세 × 12 ÷ 보증금 차액 × 100</strong>으로 계산해요. 여기서 &lsquo;보증금 차액&rsquo;은 바꾸려는 금액이에요.</p>
+
+<h2>법정 상한은 기준금리 + 2%p</h2>
+<p>주택임대차보호법 시행령은 전월세 전환율의 상한을 <strong>한국은행 기준금리에 연 2%p를 더한 값</strong>으로 정하고 있어요. 예를 들어 기준금리가 3.5%라면 상한은 <u>5.5%</u>, 3.0%라면 5.0%가 돼요. 기준금리가 바뀌면 상한도 함께 달라지므로, 계약서를 쓸 때는 <strong>가장 최근에 공시된 기준금리</strong>를 확인해야 해요.</p>
+<table>
+  <thead><tr><th>기준금리(예시)</th><th>전환율 상한</th><th>보증금 1억 원당 월세</th></tr></thead>
+  <tbody>
+    <tr><td>3.0%</td><td>5.0%</td><td>약 41.7만 원</td></tr>
+    <tr><td>3.5%</td><td>5.5%</td><td>약 45.8만 원</td></tr>
+  </tbody>
+</table>
+<p class="small">표는 계산 방법을 보여 주기 위한 예시예요. 실제 계약일의 기준금리는 한국은행 공시를 확인하세요.</p>
+
+<h2>계산 예시로 감 잡기</h2>
+<p><strong>예 1 — 보증금을 낮추고 월세로</strong>: 보증금 2억 원에서 1억 원으로 낮추고(차액 1억 원) 전환율 5.5%를 적용하면 → 1억 × 5.5% ÷ 12 ≈ <strong>월 45만 8,000원</strong>의 월세가 붙어요.</p>
+<p><strong>예 2 — 월세가 적정한지 역산</strong>: 보증금 1억 원을 줄이는 대신 월세 50만 원을 제시받았다면 → 50만 × 12 ÷ 1억 × 100 = <strong>6.0%</strong>. 기준금리 3.5%일 때 상한 5.5%를 넘으니 협의가 필요하다는 것을 알 수 있어요.</p>
+<p><strong>예 3 — 보증금 올리기</strong>: 보증금을 5,000만 원 올리는 대신 월세를 20만 원 낮춰 준다면 → 20만 × 12 ÷ 5,000만 × 100 = 4.8%. 상한(5.5%) 이내라 무난한 조건이에요.</p>
+
+<h2>상한을 넘으면 어떻게 되나요</h2>
+<p>상한을 넘는 전환율로 계약해도 계약 전체가 무효가 되지는 않아요. 다만 <strong>상한을 초과하는 부분</strong>에 대해서는 임차인이 초과분 반환을 청구하거나 다툴 수 있는 구조예요. 분쟁이 생기면 법원이 판단하게 되므로, 계약 전에 상한을 확인하고 <strong>계약서에 전환율을 명시</strong>해 두는 것이 안전해요.</p>
+<ul class="check">
+  <li>계약서에 &lsquo;전월세 전환율 ○%&rsquo; 또는 &lsquo;월세 ○원&rsquo;이 분명히 적혀 있는지 확인</li>
+  <li>보증금 차액과 월세 총액을 따로 적어 두기</li>
+  <li>신규 계약인지 갱신 계약인지 구분 — 갱신 시 월세 인상은 별도 <u>5% 상한</u> 적용</li>
+  <li>기준금리 변경 시점의 상한을 확인</li>
+  <li>관리비는 월세와 별개 — 관리비 항목도 함께 확인</li>
+</ul>
+<p class="small">이 글은 일반적인 제도를 정리한 참고 정보예요. 실제 분쟁·계약 조건은 개별 상황에 따라 달라질 수 있으니 주택임대차 전문가나 법률구조기관에 상담하세요.</p>
+
+<h2>전환율과 월세 인상 5% 상한은 달라요</h2>
+<p>전월세 전환율은 보증금↔월세를 바꿀 때 쓰는 비율이고, <strong>갱신 때 차임 인상 5% 상한</strong>은 이미 정한 보증금·월세를 올릴 때 적용되는 별도 규정이에요. 기존 월세를 5% 넘게 올리려는 인상안에 전환율을 섞어 설명하더라도, 두 기준을 따로 따져 봐야 해요.</p>
+<h2>신규 계약과 갱신 계약의 차이</h2>
+<p>전환율 상한은 신규 계약과 갱신 계약 모두에 적용돼요. 다만 갱신 시에는 차임 인상 5% 상한이 함께 적용되므로, 월세를 올리면서 보증금을 조정하는 경우 두 규정을 함께 확인하세요. 계약서에 보증금·월세·전환율을 각각 적어 두면 나중에 계산이 쉽습니다.</p>
+<h2>직접 계산해 보는 예시</h2>
+<p>보증금 3억 원에서 2억 원으로 낮추고 전환율 5.5%를 적용하면, 차액 1억 원 × 5.5% ÷ 12 ≈ 월 45만 8,000원이 월세로 붙어요. 만약 월세 50만 원을 제시받았다면 (50만 × 12) ÷ 1억 × 100 = 6.0%로 상한을 넘기 때문에 협의가 필요해요. 계산기에서 보증금 두 개와 전환율을 넣어 결과를 비교해 보세요.</p>
+    <div class="cta">
+      <a class="btn" href="/#calc">전월세 전환율 계산하기 →</a>
+      <a class="btn btn--ghost" href="/">계산기 홈으로</a>
+    </div>
+    <div class="ad-slot" data-slot="guide"></div>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>전월세 전환율 공식이 뭔가요?</summary>
+        <div class="faq__a"><p>월세 = 보증금 × 전환율 ÷ 12예요. 거꾸로 전환율(%) = 월세 × 12 ÷ 보증금 차액 × 100으로 계산합니다.</p></div>
+      </details>
+      <details>
+        <summary>법정 전월세 전환율 상한은 얼마인가요?</summary>
+        <div class="faq__a"><p>한국은행 기준금리에 연 <u>2%p</u>를 더한 값이에요. 기준금리 3.5%면 5.5%가 상한입니다.</p></div>
+      </details>
+      <details>
+        <summary>전환율 상한을 넘는 계약은 무효인가요?</summary>
+        <div class="faq__a"><p>계약 전체가 무효는 아니고, 상한을 초과하는 부분에 대해 임차인이 다툴 수 있어요. 분쟁에 대비해 계약서에 전환율을 명시하세요.</p></div>
+      </details>
+      <details>
+        <summary>보증금 1억을 월세로 바꾸면 얼마인가요?</summary>
+        <div class="faq__a"><p>전환율 5.5% 기준으로 1억 × 5.5% ÷ 12 ≈ <u>월 45만 8,000원</u>이에요. 전환율이 달라지면 같은 비율로 바뀝니다.</p></div>
+      </details>
+    </div>
+    <p class="guide-disclaimer">집콕계산의 가이드는 일반적으로 알려진 기준을 정리한 참고 정보이며, 개인의 상황에 따라 달라질 수 있습니다. 중요한 결정 전에는 반드시 해당 분야 전문가와 상담하세요.</p>
+  </div>
+
+  <div class="related">
+    <div class="section__head">
+      <h2>집콕계산 가이드 더 보기</h2>
+      <p>전환율·계약·보증금 보호를 더 자세히 · 같은 카테고리 가이드 6편</p>
+    </div>
+    <div class="related__grid">
+        <a class="related__item" href="/guides/deposit-1000-table.html"><span class="related__emoji">📊</span><span class="related__txt"><b>보증금 1천만 원당 월세 환산표</b><span>전환율별 월세 환산표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/jeonse-loan-vs-monthly.html"><span class="related__emoji">🏦</span><span class="related__txt"><b>전세대출 이자 vs 월세 손익분기</b><span>대출금리와 전환율 비교법</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/lease-special-terms.html"><span class="related__emoji">📝</span><span class="related__txt"><b>반전세·월세 계약 특약 문구</b><span>꼭 넣어야 할 특약 예시</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/renewal-termination-brokerage.html"><span class="related__emoji">🔁</span><span class="related__txt"><b>묵시적 갱신·중도 해지·중개보수</b><span>갱신 통지 기한과 요율표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/moving-in-checklist.html"><span class="related__emoji">✅</span><span class="related__txt"><b>확정일자·전입신고·보증보험 체크리스트</b><span>대항력·우선변제권 순서</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/studio-maintenance-fees.html"><span class="related__emoji">🧾</span><span class="related__txt"><b>원룸 관리비·공과금 점검법</b><span>관리비 항목과 분쟁 예방</span></span><span class="related__arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="section__head">
+      <h2>다른 생활 계산기</h2>
+      <p>같이 쓰면 좋은 무료 계산기 6종</p>
+    </div>
+    <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>스킨콕</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥밥상</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>알약톡</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock-kr.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인똑딱</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>캐리어쏙</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true">집콕계산</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/#guides">가이드</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>집콕계산의 계산 결과는 일반적으로 알려진 기준을 정리한 <strong>참고용 정보</strong>이며, 전문적인 진단·처방·법률·세무·투자 자문이 아닙니다. 중요한 결정 전에는 반드시 해당 분야 전문가와 상담하세요.</p>
+      <p>© 2026 집콕계산. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+<script src="/ad-config.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>묵시적 갱신·중도 해지·중개보수 기준 총정리 | 집콕계산</title>
+<meta name="description" content="묵시적 갱신 통지 기한(6~2개월·2~1개월), 갱신 후 임차인 해지권(3개월 전 통지), 월세 5% 상한, 주택 임대차 중개보수 상한요율과 거래금액 계산(보증금+월세×100)을 정리했습니다.">
+<link rel="canonical" href="https://rent-converter.vercel.app/guides/renewal-termination-brokerage.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="집콕계산">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="집콕계산">
+<meta property="og:title" content="묵시적 갱신·중도 해지·중개보수 기준 총정리 | 집콕계산">
+<meta property="og:description" content="묵시적 갱신 통지 기한(6~2개월·2~1개월), 갱신 후 임차인 해지권(3개월 전 통지), 월세 5% 상한, 주택 임대차 중개보수 상한요율과 거래금액 계산(보증금+월세×100)을 정리했습니다.">
+<meta property="og:url" content="https://rent-converter.vercel.app/guides/renewal-termination-brokerage.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="묵시적 갱신·중도 해지·중개보수 기준 총정리 | 집콕계산">
+<meta name="twitter:description" content="묵시적 갱신 통지 기한(6~2개월·2~1개월), 갱신 후 임차인 해지권(3개월 전 통지), 월세 5% 상한, 주택 임대차 중개보수 상한요율과 거래금액 계산(보증금+월세×100)을 정리했습니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TR30RGWV0Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TR30RGWV0Z');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "집콕계산",
+      "item": "https://rent-converter.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://rent-converter.vercel.app/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "묵시적 갱신·중도 해지·중개보수 기준 — 갱신 때 꼭 알아야 할 것",
+      "item": "https://rent-converter.vercel.app/guides/renewal-termination-brokerage.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "묵시적 갱신은 언제 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만료 6개월~2개월 전까지 임대인이, 2개월~1개월 전까지 임차인이 통지하지 않으면 같은 조건으로 자동 갱신돼요(2년)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "묵시적 갱신 후 바로 나갈 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "묵시적 갱신이 되면 임차인은 언제든 해지할 수 있고, 3개월 전에 통지해야 해요. 이 경우 손해배상 청구는 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 중개보수는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거래금액(보증금 + 월세×100, 5천만 원 미만이면 월세×70)에 상한요율을 곱해요. 예: 보증금 1,000만·월세 50만 원 → 거래금액 6,000만 원 → 최대 24만 원."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "갱신 때 월세를 얼마까지 올릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택임대차보호법상 갱신 차임 인상은 5%를 넘을 수 없어요. 초과 요구는 거절할 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true"><span class="brand__name">집콕계산</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="/#calc">계산기</a>
+      <a href="/#guides">가이드</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap page">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">집콕계산 홈</a><span aria-hidden="true">›</span><a href="/#guides">가이드</a><span aria-hidden="true">›</span><span>묵시적 갱신·중도 해지·중개보수</span></nav>
+  <h1>묵시적 갱신·중도 해지·중개보수 기준 — 갱신 때 꼭 알아야 할 것</h1>
+  <p class="page__meta">집콕계산 가이드 · 최종 업데이트 2026-12-25</p>
+  <div class="policy">
+    <p class="guide-lead">계약 만료가 가까워지면 <strong>묵시적 갱신</strong>이 되는지, 나가려면 언제 말해야 하는지, 중개보수는 얼마인지가 궁금해져요. 세 가지를 한 번에 정리했어요.</p>
+<h2>묵시적 갱신: 통지가 없으면 자동 갱신</h2>
+<p>주택임대차보호법상 임대차 기간이 끝나기 <strong>6개월~2개월 전까지 임대인</strong>이, <strong>2개월~1개월 전까지 임차인</strong>이 갱신 거절이나 조건 변경을 통지하지 않으면, <u>같은 조건으로 자동 갱신</u>돼요(기간은 2년). 카톡·문자도 통지로 인정될 수 있으니 내용을 남겨 두세요.</p>
+<table>
+  <thead><tr><th>누가</th><th>통지 기한</th><th>하지 않으면</th></tr></thead>
+  <tbody>
+    <tr><td>임대인</td><td>만료 6개월~2개월 전</td><td>묵시적 갱신</td></tr>
+    <tr><td>임차인</td><td>만료 2개월~1개월 전</td><td>묵시적 갱신</td></tr>
+  </tbody>
+</table>
+
+<h2>묵시적 갱신 후에는 임차인이 언제든 해지할 수 있어요</h2>
+<p>묵시적 갱신이 된 경우 임차인은 <strong>언제든지 해지할 수 있고</strong>, 해지 통지는 최소 <u>3개월 전</u>에 해야 해요(단, 3개월 미만 거주한 경우에는 그 기간). 이 경우 임대인은 해지로 인한 손해배상을 청구할 수 없어요. 반대로 <strong>명시적으로 재계약한 경우</strong>에는 중도 해지 시 위약금 약정이 적용될 수 있으니 구분해야 해요.</p>
+
+<h2>갱신 때 월세 인상은 5% 상한</h2>
+<p>재계약·갱신 시 차임(월세·보증금) 인상은 <strong>5%를 넘을 수 없어요</strong>. 임대인이 5%를 초과해 요구하면 임차인은 거절할 수 있고, 분쟁 시 주택임대차분쟁조정위원회 등을 이용할 수 있어요. 이 5% 상한은 계약 갱신 시점부터 1년 이내에 다시 인상하지 못하는 규정과 함께 적용돼요.</p>
+
+<h2>중개보수: 상한요율과 거래금액</h2>
+<p>주택 임대차 중개보수는 <strong>거래금액 × 상한요율</strong> 이내에서 협의로 정하고, 한도액이 있는 구간은 한도액을 넘을 수 없어요. 부가가치세는 별도예요. 월세 계약의 거래금액은 <strong>보증금 + (월세 × 100)</strong>이고, 이 값이 5,000만 원 미만이면 <strong>보증금 + (월세 × 70)</strong>으로 계산해요.</p>
+<table>
+  <thead><tr><th>거래금액</th><th>상한요율</th><th>한도액(한쪽 당사자)</th></tr></thead>
+  <tbody>
+    <tr><td>5,000만 원 미만</td><td>0.5%</td><td>20만 원</td></tr>
+    <tr><td>5,000만 ~ 1억 원 미만</td><td>0.4%</td><td>30만 원</td></tr>
+    <tr><td>1억 ~ 6억 원 미만</td><td>0.3%</td><td>없음</td></tr>
+    <tr><td>6억 ~ 12억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+    <tr><td>12억 ~ 15억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+    <tr><td>15억 원 이상</td><td>0.6%</td><td>없음</td></tr>
+  </tbody>
+</table>
+<p class="small">서울특별시 조례·공인중개사법 시행규칙 별표 기준이에요. 다른 시·도는 조례 요율이 다를 수 있으니 중개사무소에 게시된 요율표를 확인하세요.</p>
+
+<h2>계산 예시</h2>
+<ul>
+  <li>보증금 1,000만 원 + 월세 50만 원 → 거래금액 1,000만 + 5,000만 = 6,000만 원 → 0.4% = <strong>24만 원</strong>(한도 30만 원 이내)</li>
+  <li>보증금 5,000만 원 + 월세 80만 원 → 거래금액 1억 3,000만 원 → 0.3% = <strong>39만 원</strong></li>
+  <li>보증금 3억 원 + 월세 50만 원 → 거래금액 3억 5,000만 원 → 0.3% = <strong>105만 원</strong></li>
+</ul>
+
+<h2>중도 해지·재계약 때 유의할 점</h2>
+<ul class="check">
+  <li>중도 해지 시 새 임차인을 구하는 중개보수는 별도로 발생할 수 있어요</li>
+  <li>위약금 약정이 있는지 계약서 확인(명시 재계약 vs 묵시적 갱신)</li>
+  <li>해지 통지는 내용증명·문자 등 증빙이 남는 방법으로</li>
+  <li>보증금 반환 계좌와 날짜를 서면으로 확인</li>
+  <li>중개보수는 협의로 정하고, 영수증을 받아 두기</li>
+</ul>
+<p class="small">법령·조례는 바뀔 수 있으니 계약 전 최신 기준을 확인하고, 분쟁이 있으면 주택임대차분쟁조정위원회·법률구조기관에 상담하세요.</p>
+
+<h2>조심할 점</h2>
+<ul>
+  <li>임대인의 갱신 거절 통지는 만료 6개월~2개월 전, 임차인의 통지는 2개월~1개월 전에 보내야 해요.</li>
+  <li>중개보수는 거래금액×상한요율에서 협의로 정하며, 부가가치세는 별도예요.</li>
+  <li>중개사무소에 게시된 요율표와 다르게 요구받으면 영수증을 받고 확인하세요.</li>
+  <li>해지 통지는 내용증명이나 발송 기록이 남는 방법으로 보내세요.</li>
+</ul>
+    <div class="cta">
+      <a class="btn" href="/#calc">전월세 전환율 계산하기 →</a>
+      <a class="btn btn--ghost" href="/">계산기 홈으로</a>
+    </div>
+    <div class="ad-slot" data-slot="guide"></div>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>묵시적 갱신은 언제 되나요?</summary>
+        <div class="faq__a"><p>만료 6개월~2개월 전까지 임대인이, 2개월~1개월 전까지 임차인이 통지하지 않으면 같은 조건으로 자동 갱신돼요(2년).</p></div>
+      </details>
+      <details>
+        <summary>묵시적 갱신 후 바로 나갈 수 있나요?</summary>
+        <div class="faq__a"><p>묵시적 갱신이 되면 임차인은 언제든 해지할 수 있고, <u>3개월 전</u>에 통지해야 해요. 이 경우 손해배상 청구는 없습니다.</p></div>
+      </details>
+      <details>
+        <summary>월세 중개보수는 어떻게 계산하나요?</summary>
+        <div class="faq__a"><p>거래금액(보증금 + 월세×100, 5천만 원 미만이면 월세×70)에 상한요율을 곱해요. 예: 보증금 1,000만·월세 50만 원 → 거래금액 6,000만 원 → 최대 24만 원.</p></div>
+      </details>
+      <details>
+        <summary>갱신 때 월세를 얼마까지 올릴 수 있나요?</summary>
+        <div class="faq__a"><p>주택임대차보호법상 갱신 차임 인상은 <u>5%</u>를 넘을 수 없어요. 초과 요구는 거절할 수 있습니다.</p></div>
+      </details>
+    </div>
+    <p class="guide-disclaimer">집콕계산의 가이드는 일반적으로 알려진 기준을 정리한 참고 정보이며, 개인의 상황에 따라 달라질 수 있습니다. 중요한 결정 전에는 반드시 해당 분야 전문가와 상담하세요.</p>
+  </div>
+
+  <div class="related">
+    <div class="section__head">
+      <h2>집콕계산 가이드 더 보기</h2>
+      <p>전환율·계약·보증금 보호를 더 자세히 · 같은 카테고리 가이드 6편</p>
+    </div>
+    <div class="related__grid">
+        <a class="related__item" href="/guides/legal-conversion-rate.html"><span class="related__emoji">📐</span><span class="related__txt"><b>법정 전월세 전환율 계산법</b><span>기준금리+2%p 산정과 계산 예시</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/deposit-1000-table.html"><span class="related__emoji">📊</span><span class="related__txt"><b>보증금 1천만 원당 월세 환산표</b><span>전환율별 월세 환산표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/jeonse-loan-vs-monthly.html"><span class="related__emoji">🏦</span><span class="related__txt"><b>전세대출 이자 vs 월세 손익분기</b><span>대출금리와 전환율 비교법</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/lease-special-terms.html"><span class="related__emoji">📝</span><span class="related__txt"><b>반전세·월세 계약 특약 문구</b><span>꼭 넣어야 할 특약 예시</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/moving-in-checklist.html"><span class="related__emoji">✅</span><span class="related__txt"><b>확정일자·전입신고·보증보험 체크리스트</b><span>대항력·우선변제권 순서</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/studio-maintenance-fees.html"><span class="related__emoji">🧾</span><span class="related__txt"><b>원룸 관리비·공과금 점검법</b><span>관리비 항목과 분쟁 예방</span></span><span class="related__arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="section__head">
+      <h2>다른 생활 계산기</h2>
+      <p>같이 쓰면 좋은 무료 계산기 6종</p>
+    </div>
+    <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>스킨콕</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥밥상</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>알약톡</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock-kr.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인똑딱</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>캐리어쏙</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true">집콕계산</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/#guides">가이드</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>집콕계산의 계산 결과는 일반적으로 알려진 기준을 정리한 <strong>참고용 정보</strong>이며, 전문적인 진단·처방·법률·세무·투자 자문이 아닙니다. 중요한 결정 전에는 반드시 해당 분야 전문가와 상담하세요.</p>
+      <p>© 2026 집콕계산. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+<script src="/ad-config.js"></script>
+</body>
+</html>
